@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ağaç Işığı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🎄 Ağaç Işığı</h1>
+    <p>Ağacının boyunu ve genişliğini yaz. Kaç dizi ışık alman gerektiğini, ışığı kaç tur ve kaç santim arayla saracağını, kaç fiş gerektiğini, ne kadar sim ve kaç süs alacağını hesaplayayım.</p>
+  </header>
+
+  <main>
+    <section class="sag">
+      <div class="sutun">
+      <div class="kart cizim-kart">
+        <canvas id="tuval" width="420" height="500" aria-label="Işıklı ağaç çizimi"></canvas>
+        <div class="cizim-alt">
+          <label class="satir"><input type="checkbox" id="dondur" checked> Döndür</label>
+          <label class="satir"><input type="checkbox" id="gosterSim" checked> Sim</label>
+          <label class="satir"><input type="checkbox" id="gosterSus" checked> Süs</label>
+          <select id="renk" aria-label="Işık rengi">
+            <option value="sicak">Sıcak beyaz</option>
+            <option value="renkli">Renkli</option>
+            <option value="soguk">Soğuk beyaz</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kart" id="liste"></div>
+      </div>
+      <div class="sutun">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart" id="tarif"></div>
+      </div>
+    </section>
+
+    <section class="sol">
+      <div class="kart">
+        <h2>Ağaç</h2>
+        <div class="ikili">
+          <label>Boy (cm) <input id="boy" inputmode="decimal"></label>
+          <label>En geniş yeri (cm) <input id="taban" inputmode="decimal"></label>
+        </div>
+        <label>Işık yoğunluğu
+          <select id="yogunluk">
+            <option value="az">Az · her 30 cm'ye 50 ampul</option>
+            <option value="normal">Normal · her 30 cm'ye 100 ampul</option>
+            <option value="bol">Bol · her 30 cm'ye 150 ampul</option>
+          </select>
+        </label>
+        <label>Nasıl sarıyorum?
+          <select id="sarma">
+            <option value="derin">Dallara girerek (ışığın 1,5 katı harcanır)</option>
+            <option value="dis">Sadece dış yüzeyden</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="kart">
+        <h2>Işık dizisi <small>paketin üstünde yazar</small></h2>
+        <div class="ikili">
+          <label>Ampul sayısı <input id="ampul" inputmode="numeric"></label>
+          <label>Işıklı uzunluk (m) <input id="diziBoy" inputmode="decimal"></label>
+          <label>Uç uca en fazla <input id="uca" inputmode="numeric"></label>
+          <label>Bir dizinin gücü (W) <input id="watt" inputmode="decimal"></label>
+          <label>Fişe giden kablo (m) <input id="kablo" inputmode="decimal"></label>
+          <label>Ağaçtan prize (m) <input id="priz" inputmode="decimal"></label>
+        </div>
+        <label>Elimde kaç dizi var? <input id="elimdeki" inputmode="numeric" placeholder="boş bırakırsam öneri"></label>
+      </div>
+
+      <div class="kart">
+        <h2>Elektrik</h2>
+        <div class="uclu">
+          <label>Günde saat <input id="saat" inputmode="decimal"></label>
+          <label>Kaç gün <input id="gun" inputmode="numeric"></label>
+          <label>TL / kWh <input id="fiyat" inputmode="decimal"></label>
+        </div>
+        <p class="not">Birim fiyatı kendi faturandan yaz; buradaki 3 TL sadece örnek.</p>
+      </div>
+
+      <div class="kart">
+        <h2>Sim ve süs</h2>
+        <div class="ikili">
+          <label>Sim kaç tur <input id="simTur" inputmode="numeric"></label>
+          <label>Bir paket sim (m) <input id="simPaket" inputmode="decimal"></label>
+        </div>
+        <label class="satir"><input type="checkbox" id="simSark"> Simi dallar arasında sarkıtarak asıyorum (+%30)</label>
+        <label>Süs
+          <select id="susYogunluk">
+            <option value="az">Sade · her 30 cm'ye 6 süs</option>
+            <option value="normal">Normal · her 30 cm'ye 10 süs</option>
+            <option value="bol">Dolu · her 30 cm'ye 15 süs</option>
+          </select>
+        </label>
+        <div class="dugmeler"><button type="button" id="sifirla" class="ikinci">Örnek ağaca dön</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

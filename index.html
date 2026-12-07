@@ -1,0 +1,719 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ağaç Işığı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 0; color: var(--soft); max-width: 900px; }
+main { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-areas: "sol sag"; gap: 18px; padding: 14px 28px 28px; align-items: start; }
+.sol { grid-area: sol; min-width: 0; }
+.sag { grid-area: sag; min-width: 0; display: flex; gap: 16px; align-items: flex-start; }
+.sutun { flex: 1; min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.kart h2 small { font-size: 12px; color: var(--soft); font-weight: 400; margin-left: 6px; }
+.kart h3 { margin: 14px 0 6px; font-size: 14px; color: var(--cream); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; line-height: 1.45; }
+.not b { color: var(--cream); }
+.uyari { color: #ff8f86; }
+
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--gold); color: var(--ink); }
+button:hover { filter: brightness(1.1); }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+input, select { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 100%; min-width: 0; }
+input[type=checkbox] { width: auto; accent-color: var(--gold); }
+input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+input.hatali { border-color: #ff8f86; }
+label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); margin-top: 10px; }
+label.satir { display: flex; align-items: center; gap: 8px; }
+.ikili { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
+.uclu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; }
+.ikili label, .uclu label { margin-top: 10px; }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+
+.cizim-kart { padding: 10px; }
+#tuval { display: block; width: 100%; height: auto; aspect-ratio: 420 / 500; border-radius: 12px; background: radial-gradient(ellipse at 50% 35%, #24121a 0%, #0d0709 75%); }
+.cizim-alt { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 6px 2px; }
+.cizim-alt label { margin: 0; }
+.cizim-alt select { width: auto; padding: 6px 8px; font-size: 13px; margin-left: auto; }
+
+.ozet { border-color: var(--gold); }
+.dev { font-size: 46px; font-weight: 800; color: var(--gold); line-height: 1.05; }
+.dev small { font-size: 16px; color: var(--cream); font-weight: 600; margin-left: 6px; }
+.kutular { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kutular div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
+.kutular b { display: block; font-size: 20px; font-weight: 800; }
+.kutular span { font-size: 12px; color: var(--soft); }
+
+ol.adimlar { margin: 0; padding-left: 20px; line-height: 1.5; font-size: 14px; }
+ol.adimlar li { margin-bottom: 6px; }
+ol.adimlar b { color: var(--gold); }
+
+.alis { width: 100%; border-collapse: collapse; font-size: 14px; }
+.alis td { padding: 7px 4px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.alis td:first-child { font-weight: 800; color: var(--gold); white-space: nowrap; width: 1%; padding-right: 12px; font-variant-numeric: tabular-nums; }
+.alis td small { color: var(--soft); display: block; font-size: 12px; }
+.alis tr:last-child td { border-bottom: 0; }
+.listeler { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+
+@media (max-width: 1150px) {
+  .sag { flex-direction: column; align-items: stretch; gap: 0; }
+  .sutun { display: contents; }
+  .cizim-kart { order: 1; } #ozet { order: 2; } #tarif { order: 3; } #liste { order: 4; }
+}
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; display: flex; flex-direction: column; align-items: stretch; padding: 10px 14px 20px; gap: 0; }
+  header { padding: 18px 14px 4px; }
+  .sag, .sol, .sutun { display: contents; }
+  .cizim-kart { order: 1; } #ozet { order: 2; } .sol .kart { order: 3; } #tarif { order: 4; } #liste { order: 5; }
+  .dev { font-size: 40px; }
+}
+@media (max-width: 420px) {
+  .uclu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.listeler > div + div h2 { margin-top: 14px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🎄 Ağaç Işığı</h1>
+    <p>Ağacının boyunu ve genişliğini yaz. Kaç dizi ışık alman gerektiğini, ışığı kaç tur ve kaç santim arayla saracağını, kaç fiş gerektiğini, ne kadar sim ve kaç süs alacağını hesaplayayım.</p>
+  </header>
+
+  <main>
+    <section class="sag">
+      <div class="sutun">
+      <div class="kart cizim-kart">
+        <canvas id="tuval" width="420" height="500" aria-label="Işıklı ağaç çizimi"></canvas>
+        <div class="cizim-alt">
+          <label class="satir"><input type="checkbox" id="dondur" checked> Döndür</label>
+          <label class="satir"><input type="checkbox" id="gosterSim" checked> Sim</label>
+          <label class="satir"><input type="checkbox" id="gosterSus" checked> Süs</label>
+          <select id="renk" aria-label="Işık rengi">
+            <option value="sicak">Sıcak beyaz</option>
+            <option value="renkli">Renkli</option>
+            <option value="soguk">Soğuk beyaz</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kart" id="liste"></div>
+      </div>
+      <div class="sutun">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart" id="tarif"></div>
+      </div>
+    </section>
+
+    <section class="sol">
+      <div class="kart">
+        <h2>Ağaç</h2>
+        <div class="ikili">
+          <label>Boy (cm) <input id="boy" inputmode="decimal"></label>
+          <label>En geniş yeri (cm) <input id="taban" inputmode="decimal"></label>
+        </div>
+        <label>Işık yoğunluğu
+          <select id="yogunluk">
+            <option value="az">Az · her 30 cm'ye 50 ampul</option>
+            <option value="normal">Normal · her 30 cm'ye 100 ampul</option>
+            <option value="bol">Bol · her 30 cm'ye 150 ampul</option>
+          </select>
+        </label>
+        <label>Nasıl sarıyorum?
+          <select id="sarma">
+            <option value="derin">Dallara girerek (ışığın 1,5 katı harcanır)</option>
+            <option value="dis">Sadece dış yüzeyden</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="kart">
+        <h2>Işık dizisi <small>paketin üstünde yazar</small></h2>
+        <div class="ikili">
+          <label>Ampul sayısı <input id="ampul" inputmode="numeric"></label>
+          <label>Işıklı uzunluk (m) <input id="diziBoy" inputmode="decimal"></label>
+          <label>Uç uca en fazla <input id="uca" inputmode="numeric"></label>
+          <label>Bir dizinin gücü (W) <input id="watt" inputmode="decimal"></label>
+          <label>Fişe giden kablo (m) <input id="kablo" inputmode="decimal"></label>
+          <label>Ağaçtan prize (m) <input id="priz" inputmode="decimal"></label>
+        </div>
+        <label>Elimde kaç dizi var? <input id="elimdeki" inputmode="numeric" placeholder="boş bırakırsam öneri"></label>
+      </div>
+
+      <div class="kart">
+        <h2>Elektrik</h2>
+        <div class="uclu">
+          <label>Günde saat <input id="saat" inputmode="decimal"></label>
+          <label>Kaç gün <input id="gun" inputmode="numeric"></label>
+          <label>TL / kWh <input id="fiyat" inputmode="decimal"></label>
+        </div>
+        <p class="not">Birim fiyatı kendi faturandan yaz; buradaki 3 TL sadece örnek.</p>
+      </div>
+
+      <div class="kart">
+        <h2>Sim ve süs</h2>
+        <div class="ikili">
+          <label>Sim kaç tur <input id="simTur" inputmode="numeric"></label>
+          <label>Bir paket sim (m) <input id="simPaket" inputmode="decimal"></label>
+        </div>
+        <label class="satir"><input type="checkbox" id="simSark"> Simi dallar arasında sarkıtarak asıyorum (+%30)</label>
+        <label>Süs
+          <select id="susYogunluk">
+            <option value="az">Sade · her 30 cm'ye 6 süs</option>
+            <option value="normal">Normal · her 30 cm'ye 10 süs</option>
+            <option value="bol">Dolu · her 30 cm'ye 15 süs</option>
+          </select>
+        </label>
+        <div class="dugmeler"><button type="button" id="sifirla" class="ikinci">Örnek ağaca dön</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+// ---- core.mjs ----
+// Ağaç Işığı: yılbaşı ağacına kaç dizi ışık, kaç tur, ne kadar sim ve kaç süs gerektiğini hesaplar.
+// Ağacı bir koni gibi düşünüyorum: tepe sivri, taban çapı D, boyu H. Uzunluklar cm, ışık dizileri m.
+
+const YOGUNLUK = { az: 50, normal: 100, bol: 150 };      // her 30 cm boy için ampul
+const SUS_YOGUNLUK = { az: 6, normal: 10, bol: 15 };      // her 30 cm boy için süs
+const SARMA = { dis: 1, derin: 1.5 };                     // dallara girerek sarınca ışık daha çok harcanır
+const SARKMA = 1.3;                                        // sarkıtılarak asılan sim için pay
+const KABLO_PAY = 0.1;                                     // m: bu kadarlık açık, kabloyu gerip ağacı biraz kaydırınca kapanır
+const ALTIN_ACI = Math.PI * (3 - Math.sqrt(5));            // ≈ 137,5°
+
+const VARSAYILAN = {
+  boy: 180, taban: 110,
+  yogunluk: 'normal', sarma: 'derin', elimdeki: 0,
+  ampul: 100, diziBoy: 10, uca: 3, watt: 5, kablo: 1.5, priz: 1,
+  saat: 6, gun: 30, fiyat: 3,
+  simTur: 6, simSark: true, simPaket: 3,
+  susYogunluk: 'normal',
+};
+
+const sayiAl = (v, min, max, vars) => {
+  const n = typeof v === 'string' ? Number(v.replace(',', '.')) : Number(v);
+  return Number.isFinite(n) && n >= min && n <= max ? n : vars;
+};
+
+/** Gelen değerleri sınırlar içine alır; geçersiz olan varsayılana döner. */
+function duzelt(g = {}) {
+  const V = VARSAYILAN;
+  return {
+    boy: sayiAl(g.boy, 30, 600, V.boy),
+    taban: sayiAl(g.taban, 10, 400, V.taban),
+    yogunluk: g.yogunluk in YOGUNLUK ? g.yogunluk : V.yogunluk,
+    sarma: g.sarma in SARMA ? g.sarma : V.sarma,
+    elimdeki: Math.round(sayiAl(g.elimdeki, 0, 100, V.elimdeki)),
+    ampul: Math.round(sayiAl(g.ampul, 10, 2000, V.ampul)),
+    diziBoy: sayiAl(g.diziBoy, 0.5, 100, V.diziBoy),
+    uca: Math.round(sayiAl(g.uca, 1, 50, V.uca)),
+    watt: sayiAl(g.watt, 0, 500, V.watt),
+    kablo: sayiAl(g.kablo, 0, 20, V.kablo),
+    priz: sayiAl(g.priz, 0, 30, V.priz),
+    saat: sayiAl(g.saat, 0, 24, V.saat),
+    gun: Math.round(sayiAl(g.gun, 0, 120, V.gun)),
+    fiyat: sayiAl(g.fiyat, 0, 100, V.fiyat),
+    simTur: Math.round(sayiAl(g.simTur, 0, 40, V.simTur)),
+    simSark: typeof g.simSark === 'boolean' ? g.simSark : V.simSark,
+    simPaket: sayiAl(g.simPaket, 0.5, 50, V.simPaket),
+    susYogunluk: g.susYogunluk in SUS_YOGUNLUK ? g.susYogunluk : V.susYogunluk,
+  };
+}
+
+// ---------- Koni üstünde sarmal ----------
+// Tepeden h kadar aşağıda yarıçap r = R·h/H, açı θ = 2πN·h/H.
+// ds/dh = √(A + B·h²), A = 1 + (R/H)², B = (2πN·R/H²)². Bunun integrali kapalı biçimde var.
+function katsayi(H, R, N) {
+  return { A: 1 + (R / H) ** 2, B: (2 * Math.PI * N * R / (H * H)) ** 2 };
+}
+
+/** Tepeden h kadar aşağıya inen sarmal parçasının uzunluğu (cm). */
+function kismiUzunluk(H, R, N, h) {
+  const { A, B } = katsayi(H, R, N);
+  if (B === 0) return h * Math.sqrt(A);
+  const kB = Math.sqrt(B);
+  return 0.5 * (h * Math.sqrt(A + B * h * h) + (A / kB) * Math.asinh(h * kB / Math.sqrt(A)));
+}
+
+/** Tepeden tabana N tur dönen sarmalın uzunluğu (cm). */
+const spiralUzunluk = (H, R, N) => kismiUzunluk(H, R, N, H);
+
+/** Koninin yan yüzeyinde tepeden tabana düz çizgi (eğik yükseklik). */
+const egikBoy = (H, R) => Math.hypot(H, R);
+
+/** Tepeden ölçülen yay uzunluğu L'ye denk gelen derinlik h (ikiye bölme). */
+function derinlikBul(H, R, N, L) {
+  if (L <= 0) return 0;
+  const T = spiralUzunluk(H, R, N);
+  if (L >= T) return H;
+  let a = 0, b = H;
+  for (let i = 0; i < 60; i++) {
+    const m = (a + b) / 2;
+    if (kismiUzunluk(H, R, N, m) < L) a = m; else b = m;
+  }
+  return (a + b) / 2;
+}
+
+/** Uzunluğu tam L olan sarmalın tur sayısı. L koni eğik boyundan kısaysa null. */
+function turBul(H, R, L) {
+  if (L < egikBoy(H, R)) return null;
+  let a = 0, b = 1;
+  while (spiralUzunluk(H, R, b) < L) { b *= 2; if (b > 1e6) return Infinity; }
+  for (let i = 0; i < 70; i++) {
+    const m = (a + b) / 2;
+    if (spiralUzunluk(H, R, m) < L) a = m; else b = m;
+  }
+  return (a + b) / 2;
+}
+
+/** Sarmal üzerinde tepeden yay uzunluğu L olan nokta: derinlik, yarıçap, açı (radyan). */
+function sarmalNokta(H, R, N, L) {
+  const h = derinlikBul(H, R, N, L);
+  return { h, r: R * h / H, aci: 2 * Math.PI * N * h / H };
+}
+
+// ---------- Süsler ----------
+// Koninin yan yüzeyini açınca bir daire dilimi çıkar. Tepeden s uzaklığa kadar alan s² ile büyür.
+// k'inci süsü s = S·√((k+½)/n) uzaklığa ve k·altın açı yönüne koyunca süsler yüzeye eşit dağılır.
+function susNoktalari(n, H, R) {
+  const S = egikBoy(H, R), out = [];
+  for (let k = 0; k < n; k++) {
+    const oran = Math.sqrt((k + 0.5) / n);
+    const h = H * oran;
+    const boy = oran > 2 / 3 ? 'buyuk' : oran > 1 / 3 ? 'orta' : 'kucuk';
+    out.push({ h, r: R * oran, aci: (k * ALTIN_ACI) % (2 * Math.PI), s: S * oran, boy });
+  }
+  return out;
+}
+
+// ---------- Ana hesap ----------
+function hesapla(girdi) {
+  const g = duzelt(girdi);
+  const H = g.boy, R = g.taban / 2;
+  const katsay = SARMA[g.sarma];
+
+  const hedefAmpul = Math.ceil(H / 30 * YOGUNLUK[g.yogunluk]);
+  const onerilen = Math.max(1, Math.ceil(hedefAmpul / g.ampul));
+  const dizi = g.elimdeki > 0 ? g.elimdeki : onerilen;
+  const ampul = dizi * g.ampul;
+  const isikBoy = dizi * g.diziBoy * 100;              // cm
+  const sarmalBoy = isikBoy / katsay;                  // ağacın yüzeyinde izlenen yol
+
+  const N = turBul(H, R, sarmalBoy);
+  const isik = { dizi, onerilen, hedefAmpul, ampul, isikBoy, sarmalBoy, katsay };
+  if (N === null) {
+    // Işık tepeden tabana bir kez bile inemiyor: düz inince nereye kadar yeter?
+    isik.yetersiz = true;
+    isik.kapsama = sarmalBoy / egikBoy(H, R);
+    isik.tur = 0;
+  } else {
+    isik.tur = N;
+    isik.turAralik = H / N;                            // dikey
+    isik.egikAralik = egikBoy(H, R) / N;               // yüzey üstünde
+  }
+  isik.ampulAralik = g.diziBoy * 100 / g.ampul;        // cm
+  isik.yogun = !isik.yetersiz && isik.turAralik < 2;
+
+  // Elektrik zincirleri: ışığı alttan (prize yakın) başlatıp yukarı sarıyorum.
+  // Her zincir en fazla "uca" dizi; her zincirin fişi kendi başlangıç noktasından prize inmeli.
+  const zincirSay = Math.ceil(dizi / g.uca);
+  const T = isik.yetersiz ? 0 : spiralUzunluk(H, R, N);
+  const zincirler = [];
+  for (let z = 0; z < zincirSay; z++) {
+    const ilk = z * g.uca, son = Math.min(dizi, ilk + g.uca);
+    let yerden = 0;
+    if (!isik.yetersiz) {
+      const alttan = ilk * g.diziBoy * 100 / katsay;           // alttan yay uzunluğu
+      const tepeden = Math.max(0, T - alttan);
+      yerden = H - derinlikBul(H, R, N, tepeden);
+    } else {
+      yerden = Math.min(H, ilk * g.diziBoy * 100 / katsay * H / egikBoy(H, R));
+    }
+    const gereken = yerden / 100 + g.priz;                       // m
+    zincirler.push({ diziler: [ilk + 1, son], yerden, gereken, uzatma: gereken - g.kablo > KABLO_PAY ? gereken - g.kablo : 0 });
+  }
+
+  // Elektrik
+  const watt = dizi * g.watt;
+  const kwh = watt * g.saat * g.gun / 1000;
+  const elektrik = { watt, kwh, tutar: kwh * g.fiyat };
+
+  // Sim
+  const simCizgi = g.simTur > 0 ? spiralUzunluk(H, R, g.simTur) : 0;
+  const simBoy = simCizgi * (g.simSark ? SARKMA : 1);
+  const sim = { tur: g.simTur, boy: simBoy, paket: simBoy > 0 ? Math.ceil(simBoy / (g.simPaket * 100)) : 0 };
+
+  // Süs
+  const susSay = Math.round(H / 30 * SUS_YOGUNLUK[g.susYogunluk]);
+  const susler = susNoktalari(susSay, H, R);
+  const boySay = { buyuk: 0, orta: 0, kucuk: 0 };
+  for (const s of susler) boySay[s.boy]++;
+
+  return { g, H, R, egik: egikBoy(H, R), isik, zincirler, elektrik, sim, sus: { say: susSay, boySay, susler } };
+}
+
+/** Işığın verilen oranları bittiğinde (alttan sararken) yerden kaç cm yukarıda olunur. */
+function kontrolNoktalari(sonuc, oranlar = [0.25, 0.5, 0.75]) {
+  const { H, R, isik } = sonuc;
+  if (isik.yetersiz) return [];
+  const T = spiralUzunluk(H, R, isik.tur);
+  return oranlar.map(oran => ({ oran, yerden: H - derinlikBul(H, R, isik.tur, T * (1 - oran)) }));
+}
+
+/** Dizinin kablosu boyunca ampul aralığı; dallara girerken yüzeyde bu aralık kısalır. */
+const yuzeydeAmpulAralik = sonuc => sonuc.isik.ampulAralik / sonuc.isik.katsay;
+
+/** Işık eşit dağılıyor mu: yüzeyde turlar arası ile ampuller arası mesafeyi karşılaştırır. */
+function dagilim(sonuc) {
+  if (sonuc.isik.yetersiz) return null;
+  const oran = sonuc.isik.egikAralik / yuzeydeAmpulAralik(sonuc);
+  return { oran, tur: oran > 1.7 ? 'seyrekTur' : oran < 0.6 ? 'sikTur' : 'esit' };
+}
+
+/** En az kaç dizi tepeden tabana bir kez inmeye yeter. */
+function enAzDizi(sonuc) {
+  return Math.ceil(sonuc.egik * sonuc.isik.katsay / (sonuc.g.diziBoy * 100));
+}
+
+/** Ampullerin yerleri: ışık boyunca eşit aralıklı. Çizim için en fazla "enFazla" nokta. */
+function ampulYerleri(sonuc, enFazla = 1500) {
+  const { H, R, isik } = sonuc;
+  if (isik.yetersiz) return [];
+  const n = Math.min(isik.ampul, enFazla);
+  const T = spiralUzunluk(H, R, isik.tur);
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(sarmalNokta(H, R, isik.tur, T * (i + 0.5) / n));
+  return out;
+}
+
+// ---------- Yazı ----------
+function sayi(x, ondalik = 0) {
+  const v = Number(x.toFixed(ondalik)) || 0;          // "−0" yazmasın
+  return v.toLocaleString('tr-TR', { minimumFractionDigits: ondalik, maximumFractionDigits: ondalik });
+}
+
+function uzunlukYaz(cm) {
+  if (cm < 100) return `${sayi(cm)} cm`;
+  const m = cm / 100;
+  if (m >= 10) return `${sayi(m)} m`;
+  return `${sayi(m, Math.round(m * 10) % 10 ? 1 : 0)} m`;     // "1,0 m" değil "1 m"
+}
+
+// ---- app.mjs ----
+
+const $ = id => document.getElementById(id);
+const SAYILAR = ['boy', 'taban', 'ampul', 'diziBoy', 'uca', 'watt', 'kablo', 'priz', 'elimdeki', 'saat', 'gun', 'fiyat', 'simTur', 'simPaket'];
+const SECIMLER = ['yogunluk', 'sarma', 'susYogunluk'];
+const KAYIT = 'agac-isigi-v1';
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let sonuc, ampuller = [], simNoktalar = [];
+
+// ---------- Girdiler ----------
+function ham() {
+  const g = {};
+  for (const k of SAYILAR) g[k] = $(k).value.trim();
+  for (const k of SECIMLER) g[k] = $(k).value;
+  g.simSark = $('simSark').checked;
+  if (g.elimdeki === '') g.elimdeki = 0;
+  return g;
+}
+
+function doldur(g) {
+  for (const k of SAYILAR) {
+    const v = g[k] ?? VARSAYILAN[k];
+    $(k).value = k === 'elimdeki' && !Number(String(v).replace(',', '.')) ? '' : String(v).replace('.', ',');
+  }
+  for (const k of SECIMLER) $(k).value = g[k] ?? VARSAYILAN[k];
+  $('simSark').checked = g.simSark ?? VARSAYILAN.simSark;
+}
+
+function hatalariIsaretle(g) {
+  const d = duzelt(g);
+  for (const k of SAYILAR) {
+    const v = String(g[k]);
+    const n = Number(v.replace(',', '.'));
+    $(k).classList.toggle('hatali', v !== '' && v !== '0' && d[k] !== n);
+  }
+}
+
+function kaydet() {
+  try {
+    localStorage.setItem(KAYIT, JSON.stringify({ g: ham(), renk: $('renk').value, sim: $('gosterSim').checked, sus: $('gosterSus').checked, dondur: $('dondur').checked }));
+  } catch { /* özel pencerede depo kapalı olabilir */ }
+}
+
+function yukle() {
+  try { return JSON.parse(localStorage.getItem(KAYIT) || 'null'); } catch { return null; }
+}
+
+// ---------- Sonuç yazıları ----------
+const cm = x => `${sayi(x, x < 10 ? 1 : 0)} cm`;
+
+function ozetYaz(r) {
+  const i = r.isik, g = r.g;
+  let h = `<h2>Işık</h2><div class="dev">${i.dizi} dizi<small>${sayi(i.ampul)} ampul · ${uzunlukYaz(i.isikBoy)}</small></div>`;
+  if (g.elimdeki > 0 && g.elimdeki !== i.onerilen) {
+    h += `<p class="not">Seçtiğim yoğunluk için öneri <b>${i.onerilen} dizi</b> (${sayi(i.hedefAmpul)} ampul). Ben elimdeki ${g.elimdeki} diziyle hesapladım.</p>`;
+  } else {
+    h += `<p class="not">${sayi(r.H)} cm boy için her 30 cm'ye ${sayi(i.hedefAmpul / (r.H / 30))} ampul → en az ${sayi(i.hedefAmpul)} ampul.</p>`;
+  }
+  if (i.yetersiz) {
+    h += `<p class="not uyari">Bu ışık tepeden tabana düz inmeye bile yetmiyor: ağacın ancak %${sayi(i.kapsama * 100)}'ine uzanır. En az <b>${enAzDizi(r)} dizi</b> gerekir.</p>`;
+    return h;
+  }
+  h += `<div class="kutular">
+    <div><b>${sayi(i.tur, 1)} tur</b><span>alttan tepeye</span></div>
+    <div><b>${cm(i.turAralik)}</b><span>turlar arası (dikey)</span></div>
+    <div><b>${cm(i.ampulAralik)}</b><span>dizide ampuller arası</span></div>
+    <div><b>${r.zincirler.length}</b><span>ayrı fiş</span></div>
+  </div>`;
+  const d = dagilim(r);
+  if (i.yogun) {
+    h += `<p class="not uyari">Turlar 2 cm'den sık. Bu ağaç için ışık fazla; dizi sayısını azaltabilirim.</p>`;
+  } else if (d.tur === 'esit') {
+    h += `<p class="not">Yüzeyde turlar ${cm(i.egikAralik)}, ampuller ${cm(yuzeydeAmpulAralik(r))} arayla. İkisi yakın olduğu için ışıklar ağaca <b>eşit</b> dağılır.</p>`;
+  } else if (d.tur === 'seyrekTur') {
+    h += `<p class="not uyari">Turlar arası (${cm(i.egikAralik)}) ampuller arasından (${cm(yuzeydeAmpulAralik(r))}) çok büyük. Ağaçta yatay ışık çizgileri görünür, aralar karanlık kalır.</p>`;
+  } else {
+    h += `<p class="not uyari">Ampuller seyrek (${cm(yuzeydeAmpulAralik(r))}), turlar sık (${cm(i.egikAralik)}). Işık noktalı görünür; daha sık ampullü dizi daha iyi olur.</p>`;
+  }
+  return h;
+}
+
+function tarifYaz(r) {
+  const i = r.isik, g = r.g;
+  if (i.yetersiz) return `<h2>Nasıl sarayım?</h2><p class="not">Önce ışığı artırmam gerek.</p>`;
+  const nokta = kontrolNoktalari(r);
+  const adim = [];
+  const ilk = r.zincirler[0];
+  adim.push(`İlk dizinin fişli ucunu prizin olduğu tarafta, ağacın dibine koyuyorum. Alttan başlayıp yukarı sarıyorum.` +
+    (ilk.uzatma > 0 ? ` Priz ${sayi(g.priz, g.priz % 1 ? 1 : 0)} m uzakta, dizinin kablosu ${sayi(g.kablo, 1)} m: <b>uzatma lazım</b>.` : ''));
+  adim.push(`Her turda yaklaşık <b>${cm(i.turAralik)}</b> yukarı çıkıyorum. <b>${sayi(i.tur, 1)} tur</b> sonunda tepeye varıyorum.` +
+    (g.sarma === 'derin' ? ' Kabloyu her dalda gövdeye doğru içeri sokup dalın ucuna geri çıkarıyorum.' : ''));
+  adim.push(`Kontrol: ışığın dörtte biri bittiğinde yerden <b>${cm(nokta[0].yerden)}</b>, yarısı bittiğinde <b>${cm(nokta[1].yerden)}</b>, dörtte üçü bittiğinde <b>${cm(nokta[2].yerden)}</b> yukarıda olmalıyım. Ağacın altı geniş olduğu için ışığın çoğu aşağıda kalır.`);
+  for (const z of r.zincirler.slice(1)) {
+    const ad = z.diziler[0] === z.diziler[1] ? `${z.diziler[0]}. dizi` : `${z.diziler[0]}–${z.diziler[1]}. diziler`;
+    adim.push(`<b>${ad}</b> ayrı fişle başlıyor: başlangıcı yerden <b>${cm(z.yerden)}</b> yukarıda. Fişi gövde boyunca aşağı indiriyorum; prize ${sayi(Math.ceil(z.gereken * 10) / 10, 1)} m kablo gerekiyor${z.uzatma > 0 ? `, dizinin kablosu ${sayi(g.kablo, 1)} m: <b>uzatma lazım</b>` : ''}.`);
+  }
+  adim.push(`Uç uca en fazla <b>${g.uca} dizi</b> takıyorum; paketin üstündeki sınırı geçmiyorum.`);
+  if (r.sim.tur > 0) adim.push(`Işıktan sonra simi yukarıdan aşağı <b>${r.sim.tur} turda</b> sarıyorum, en son süsleri takıyorum.`);
+  return `<h2>Nasıl sarayım?</h2><ol class="adimlar">${adim.map(a => `<li>${a}</li>`).join('')}</ol>`;
+}
+
+function listeYaz(r) {
+  const g = r.g, satir = [];
+  satir.push([`${r.isik.dizi}×`, `Işık dizisi<small>${sayi(g.ampul)} ampul, ${sayi(g.diziBoy, g.diziBoy % 1 ? 1 : 0)} m${g.elimdeki > 0 ? ' · elimde var' : ''}</small>`]);
+  if (r.zincirler.length > 1) satir.push(['1×', `${r.zincirler.length} girişli çoklu priz<small>ağacın dibine; her fiş ayrı girişe</small>`]);
+  const uzatma = Math.max(...r.zincirler.map(z => z.uzatma));
+  if (uzatma > 0) satir.push(['1×', `Uzatma kablosu<small>fiş kablosu kısa kalıyor: en az ${sayi(Math.ceil(uzatma * 10) / 10, 1)} m daha gerek</small>`]);
+  if (r.sim.paket > 0) satir.push([`${r.sim.paket}×`, `Sim<small>${sayi(g.simPaket, g.simPaket % 1 ? 1 : 0)} m'lik paket · toplam ${uzunlukYaz(r.sim.boy)} gerek</small>`]);
+  const b = r.sus.boySay;
+  if (b.buyuk) satir.push([`${b.buyuk}×`, `Büyük süs<small>alt üçte bire</small>`]);
+  if (b.orta) satir.push([`${b.orta}×`, `Orta süs<small>ortaya</small>`]);
+  if (b.kucuk) satir.push([`${b.kucuk}×`, `Küçük süs<small>tepeye yakın</small>`]);
+  const e = r.elektrik;
+  return `<div class="listeler">
+    <div><h2>Alışveriş listesi</h2><table class="alis">${satir.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>
+    <div><h2>Elektrik</h2>
+      <table class="alis">
+        <tr><td>${sayi(e.watt, e.watt % 1 ? 1 : 0)} W</td><td>bütün ışık açıkken</td></tr>
+        <tr><td>${sayi(e.kwh, 1)} kWh</td><td>${g.gun} gün, günde ${sayi(g.saat, g.saat % 1 ? 1 : 0)} saat</td></tr>
+        <tr><td>${sayi(e.tutar, 2)} TL</td><td>${sayi(g.fiyat, 2)} TL/kWh ile</td></tr>
+      </table>
+      <p class="not">Süsleri yüzeye eşit dağıttım: ağacın altı geniş olduğu için süslerin yarıdan fazlası alt üçte birde.</p>
+    </div>
+  </div>`;
+}
+
+// ---------- Çizim ----------
+const tuval = $('tuval'), ctx = tuval.getContext('2d');
+const W = 420, Hc = 500;
+const RENKLER = {
+  sicak: ['#ffd27a'], soguk: ['#d8f3ff'],
+  renkli: ['#ff5a4e', '#ffcf3a', '#5fd7ff', '#5fcf7a', '#ff8a3d'],
+};
+const SUS_RENK = ['#c8322b', '#ffcf3a', '#5fd7ff', '#ff8a3d', '#fff1d2'];
+const SUS_YARICAP = { buyuk: 7, orta: 5, kucuk: 3.5 };
+const parilti = {};
+
+function parlakResim(renk) {
+  if (parilti[renk]) return parilti[renk];
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d');
+  const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.18, renk); gr.addColorStop(0.45, renk + '55'); gr.addColorStop(1, renk + '00');
+  x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+  return (parilti[renk] = c);
+}
+
+function olcek() {
+  const ust = 46, alt = 418;
+  const k = Math.min((alt - ust) / sonuc.H, 370 / (2 * sonuc.R));
+  return { k, tepe: alt - sonuc.H * k, cx: W / 2, alt };
+}
+
+// h: tepeden derinlik (cm), r: yarıçap (cm), aci: açı → ekran noktası + derinlik (−1 arka, +1 ön)
+function izdus(o, h, r, aci, faz) {
+  const a = aci + faz, s = Math.sin(a);
+  return { x: o.cx + r * o.k * Math.cos(a), y: o.tepe + h * o.k + s * r * o.k * 0.16, on: s };
+}
+
+function agacCiz(o) {
+  const R = sonuc.R * o.k, H = sonuc.H * o.k;
+  // gövde ve saksı
+  const govde = Math.max(10, R * 0.14);
+  ctx.fillStyle = '#4a2a1a'; ctx.fillRect(o.cx - govde / 2, o.alt - 4, govde, 26);
+  ctx.fillStyle = '#c8322b';
+  ctx.beginPath(); ctx.moveTo(o.cx - 34, o.alt + 18); ctx.lineTo(o.cx + 34, o.alt + 18); ctx.lineTo(o.cx + 26, o.alt + 58); ctx.lineTo(o.cx - 26, o.alt + 58); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#a02720'; ctx.fillRect(o.cx - 36, o.alt + 14, 72, 8);
+  // dal katları: tepeden aşağı dişli kenar
+  const kat = Math.max(5, Math.min(9, Math.round(sonuc.H / 30)));
+  const gr = ctx.createLinearGradient(o.cx - R, 0, o.cx + R, 0);
+  gr.addColorStop(0, '#0b2414'); gr.addColorStop(0.5, '#1a4a2a'); gr.addColorStop(1, '#0b2414');
+  ctx.fillStyle = gr;
+  ctx.beginPath(); ctx.moveTo(o.cx, o.tepe);
+  for (let i = 1; i <= kat; i++) { const y = o.tepe + H * i / kat, r = R * i / kat; ctx.lineTo(o.cx + r, y); if (i < kat) ctx.lineTo(o.cx + r * 0.78, y - 2); }
+  ctx.lineTo(o.cx + R * 0.9, o.alt + 4); ctx.lineTo(o.cx - R * 0.9, o.alt + 4);
+  for (let i = kat; i >= 1; i--) { const y = o.tepe + H * i / kat, r = R * i / kat; if (i < kat) ctx.lineTo(o.cx - r * 0.78, y - 2); ctx.lineTo(o.cx - r, y); }
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(95, 207, 122, 0.10)'; ctx.lineWidth = 1;
+  for (let i = 1; i < kat; i++) { const y = o.tepe + H * i / kat, r = R * i / kat * 0.78; ctx.beginPath(); ctx.moveTo(o.cx - r, y - 2); ctx.quadraticCurveTo(o.cx, y + 6, o.cx + r, y - 2); ctx.stroke(); }
+}
+
+function yildizCiz(o) {
+  const cx = o.cx, cy = o.tepe - 10, d = 13, i2 = 5.5;
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? i2 : d; ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); }
+  ctx.closePath(); ctx.fillStyle = '#ffcf3a'; ctx.fill();
+  ctx.drawImage(parlakResim('#ffcf3a'), cx - 24, cy - 24, 48, 48);
+}
+
+function simCiz(o, faz, onde) {
+  ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  ctx.strokeStyle = onde ? 'rgba(255, 207, 58, 0.85)' : 'rgba(255, 207, 58, 0.18)';
+  ctx.beginPath();
+  let acik = false;
+  for (const p of simNoktalar) {
+    const q = izdus(o, p.h, p.r, p.aci, faz);
+    if ((q.on > 0) === onde) { if (acik) ctx.lineTo(q.x, q.y + p.sark * o.k); else { ctx.moveTo(q.x, q.y + p.sark * o.k); acik = true; } }
+    else acik = false;
+  }
+  ctx.stroke();
+}
+
+function susCiz(o, faz, onde) {
+  sonuc.sus.susler.forEach((s, i) => {
+    const q = izdus(o, s.h, s.r * 0.96, s.aci, faz);
+    if ((q.on > 0) !== onde) return;
+    const r = SUS_YARICAP[s.boy];
+    ctx.globalAlpha = onde ? 1 : 0.2;
+    ctx.fillStyle = SUS_RENK[i % SUS_RENK.length];
+    ctx.beginPath(); ctx.arc(q.x, q.y + r * 0.6, r, 0, 2 * Math.PI); ctx.fill();
+    if (onde) { ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(q.x - r * 0.35, q.y + r * 0.25, r * 0.3, 0, 2 * Math.PI); ctx.fill(); }
+  });
+  ctx.globalAlpha = 1;
+}
+
+function ampulCiz(o, faz, zaman, onde) {
+  const renkler = RENKLER[$('renk').value] || RENKLER.sicak;
+  ampuller.forEach((p, i) => {
+    const q = izdus(o, p.h, p.r, p.aci, faz);
+    if ((q.on > 0) !== onde) return;
+    const parla = 0.7 + 0.3 * Math.sin(zaman * 2.2 + i * 1.7);
+    ctx.globalAlpha = onde ? parla * (0.55 + 0.45 * q.on) : 0.16;
+    const boy = onde ? 13 : 9;
+    ctx.drawImage(parlakResim(renkler[i % renkler.length]), q.x - boy / 2, q.y - boy / 2, boy, boy);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function ciz(zaman = 0) {
+  if (!sonuc) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (tuval.width !== W * dpr) { tuval.width = W * dpr; tuval.height = Hc * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, Hc);
+  const o = olcek();
+  const faz = $('dondur').checked && !azHareket ? zaman * 0.35 : 0.6;
+  const sim = $('gosterSim').checked && simNoktalar.length, sus = $('gosterSus').checked;
+  agacCiz(o);
+  ampulCiz(o, faz, zaman, false);
+  if (sim) simCiz(o, faz, false);
+  if (sus) susCiz(o, faz, false);
+  if (sim) simCiz(o, faz, true);
+  if (sus) susCiz(o, faz, true);
+  ampulCiz(o, faz, zaman, true);
+  yildizCiz(o);
+  ctx.fillStyle = 'rgba(201, 185, 160, 0.8)'; ctx.font = '600 12px Rubik, system-ui, sans-serif';
+  ctx.fillText(`${sayi(sonuc.H)} cm × ${sayi(sonuc.g.taban)} cm · ${sayi(sonuc.isik.ampul)} ampul`, 12, 20);
+  if (sonuc.isik.ampul > ampuller.length && ampuller.length) ctx.fillText(`(çizimde ${sayi(ampuller.length)} tanesi)`, 12, 36);
+}
+
+function simHazirla() {
+  const { H, R, sim, g } = sonuc;
+  simNoktalar = [];
+  if (sim.tur <= 0) return;
+  const T = spiralUzunluk(H, R, sim.tur), n = Math.max(200, sim.tur * 60);
+  for (let i = 0; i <= n; i++) {
+    const h = derinlikBul(H, R, sim.tur, T * i / n);
+    const aci = 2 * Math.PI * sim.tur * h / H;
+    // sarkıtınca her turda dört kez dallar arasında aşağı sarkar
+    const sark = g.simSark ? 3 * Math.sin(aci * 2) ** 2 * (h / H) : 0;
+    simNoktalar.push({ h, r: R * h / H, aci: aci + 1.3, sark });
+  }
+}
+
+let animasyon = null;
+function dongu(t) { ciz(t / 1000); animasyon = requestAnimationFrame(dongu); }
+function animasyonAyarla() {
+  if (animasyon) cancelAnimationFrame(animasyon);
+  animasyon = null;
+  if (azHareket) ciz(0); else animasyon = requestAnimationFrame(dongu);
+}
+
+// ---------- Akış ----------
+function guncelle() {
+  const g = ham();
+  hatalariIsaretle(g);
+  sonuc = hesapla(g);
+  ampuller = ampulYerleri(sonuc, 1500);
+  simHazirla();
+  $('ozet').innerHTML = ozetYaz(sonuc);
+  $('tarif').innerHTML = tarifYaz(sonuc);
+  $('liste').innerHTML = listeYaz(sonuc);
+  kaydet();
+  if (azHareket) ciz(0);
+}
+
+const kayit = yukle();
+doldur(kayit?.g || VARSAYILAN);
+if (kayit) {
+  if (kayit.renk in RENKLER) $('renk').value = kayit.renk;
+  $('gosterSim').checked = kayit.sim !== false;
+  $('gosterSus').checked = kayit.sus !== false;
+  $('dondur').checked = kayit.dondur !== false;
+}
+document.querySelector('.sol').addEventListener('input', guncelle);
+for (const id of ['renk', 'gosterSim', 'gosterSus', 'dondur']) $(id).addEventListener('input', () => { kaydet(); if (azHareket) ciz(0); });
+$('sifirla').addEventListener('click', () => { doldur(VARSAYILAN); guncelle(); });
+guncelle();
+animasyonAyarla();
+if (document.fonts) document.fonts.ready.then(() => ciz(0));
+</script>
+</body>
+</html>
